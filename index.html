@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+linear-gradient(135deg,#ffd6e8,#dff9ff,#fff0b8);
+
+background-size:300% 300%;
+animation:bg 12s infinite;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+
+
+@keyframes bg{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+
+
+.card{
+
+width:90%;
+max-width:450px;
+
+padding:40px 30px;
+
+background:rgba(255,255,255,.55);
+
+backdrop-filter:blur(15px);
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.1);
+
+z-index:10;
+
+}
+
+
+
+
+h1{
+
+font-family:'Playfair Display',serif;
+
+color:#ff5c93;
+
+font-size:38px;
+
+margin-bottom:15px;
+
+}
+
+
+
+p{
+
+color:#555;
+
+line-height:1.8;
+
+font-size:16px;
+
+}
+
+
+
+input{
+
+margin-top:20px;
+
+padding:13px;
+
+border:none;
+
+outline:none;
+
+border-radius:30px;
+
+text-align:center;
+
+width:70%;
+
+}
+
+
+
+
+button{
+
+margin-top:20px;
+
+padding:12px 28px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ff6fa3;
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+
+/* KUCING */
+
+
+.cat{
+
+font-size:110px;
+
+cursor:pointer;
+
+display:inline-block;
+
+animation:
+
+catMove 1.8s ease-in-out infinite;
+
+}
+
+
+
+@keyframes catMove{
+
+
+0%,100%{
+
+transform:
+translateY(0)
+rotate(-5deg);
+
+}
+
+
+50%{
+
+transform:
+translateY(-18px)
+rotate(5deg);
+
+}
+
+
+}
+
+
+
+
+
+
+/* LOVE */
+
+
+.love{
+
+position:absolute;
+
+font-size:25px;
+
+animation:loveFly linear forwards;
+
+}
+
+
+
+@keyframes loveFly{
+
+
+0%{
+
+bottom:-10%;
+
+opacity:0;
+
+transform:scale(.5)
+rotate(0deg);
+
+}
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+bottom:120%;
+
+opacity:0;
+
+transform:
+scale(1.8)
+rotate(360deg);
+
+}
+
+}
+
+
+
+
+
+/* KUCING AKHIR */
+
+
+.jumpCat{
+
+position:absolute;
+
+bottom:-80px;
+
+font-size:60px;
+
+animation:
+jump 3s ease-in-out infinite;
+
+}
+
+
+
+@keyframes jump{
+
+
+0%,100%{
+
+bottom:-80px;
+
+transform:rotate(-10deg);
+
+}
+
+
+
+50%{
+
+bottom:80%;
+
+transform:rotate(15deg);
+
+}
+
+
+}
+
+
+
+
+.spark{
+
+position:absolute;
+
+font-size:20px;
+
+animation:spark 6s linear infinite;
+
+}
+
+
+
+@keyframes spark{
+
+
+from{
+
+top:100%;
+opacity:0;
+
+}
+
+
+50%{
+
+opacity:1;
+
+}
+
+
+to{
+
+top:-20%;
+opacity:0;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<audio id="music" loop>
+
+<source src="musik.mp3">
+
+</audio>
+
+
+
+
+<div class="card" id="login">
+
+
+<h1>Secret ✨</h1>
+
+
+<p>
+Masukkan PIN kecil kita ❤️
+</p>
+
+
+<input id="pin" placeholder="PIN">
+
+
+<br>
+
+
+<button onclick="check()">
+
+Buka
+
+</button>
+
+
+<p id="error"></p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card hidden" id="intro">
+
+
+<h1>Hai kamu 🐾</h1>
+
+
+<div class="cat" onclick="pet()">
+
+🐱
+
+</div>
+
+
+<p id="catText">
+
+Sentuh kucingnya dulu ya
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card hidden" id="main">
+
+
+<h1>Untuk kamu ❤️</h1>
+
+
+
+<p>
+
+Aku nggak janji semuanya selalu sempurna,
+
+<br><br>
+
+tapi aku mau terus belajar,
+tumbuh,
+dan menghargai setiap hal kecil tentang kamu.
+
+<br><br>
+
+Terima kasih sudah hadir 🤍
+
+</p>
+
+
+
+<button onclick="music()">
+
+🎵 Musik
+
+</button>
+
+
+<br>
+
+
+<button onclick="finish()">
+
+✨ Lanjut
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+
+function check(){
+
+
+if(pin.value=="27032026"){
+
+
+login.style.display="none";
+
+intro.classList.remove("hidden");
+
+
+}
+
+else{
+
+error.innerHTML="PIN salah 😿";
+
+}
+
+}
+
+
+
+
+
+function pet(){
+
+
+catText.innerHTML=
+"Meong~ kucingnya senang 😺";
+
+
+setTimeout(()=>{
+
+
+intro.style.display="none";
+
+main.classList.remove("hidden");
+
+
+},1200)
+
+
+}
+
+
+
+
+
+function music(){
+
+document
+.getElementById("music")
+.play();
+
+}
+
+
+
+
+
+function finish(){
+
+
+
+document.body.innerHTML+=`
+
+<div class="card">
+
+<h1>
+
+Love You ❤️
+
+</h1>
+
+<p>
+
+Semoga sebanyak kucing yang datang,
+sebanyak itu juga senyum yang aku mau lihat dari kamu 🐱
+
+</p>
+
+</div>
+
+`;
+
+
+
+for(let i=0;i<60;i++){
+
+
+let l=document.createElement("div");
+
+l.className="love";
+
+l.innerHTML="❤️";
+
+
+l.style.left=Math.random()*100+"%";
+
+l.style.animationDuration=
+(2+Math.random()*4)+"s";
+
+
+document.body.appendChild(l);
+
+}
+
+
+
+
+
+for(let i=0;i<35;i++){
+
+
+let c=document.createElement("div");
+
+
+c.className="jumpCat";
+
+c.innerHTML="🐈";
+
+
+c.style.left=Math.random()*100+"%";
+
+c.style.animationDelay=
+Math.random()*3+"s";
+
+
+document.body.appendChild(c);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+for(let i=0;i<40;i++){
+
+
+let s=document.createElement("div");
+
+
+s.className="spark";
+
+s.innerHTML="✨";
+
+
+s.style.left=Math.random()*100+"%";
+
+
+s.style.animationDelay=
+Math.random()*5+"s";
+
+
+document.body.appendChild(s);
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
